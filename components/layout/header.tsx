@@ -1,42 +1,60 @@
-"use client"
-
-import { SunMoon } from "lucide-react";
-import { Button } from "../ui/button";
-import { useTheme } from "next-themes";
 import Link from "next/link";
-import githubIcon from "@/assets/icons/github-icon.svg"
-import linkedinIcon from "@/assets/icons/linkedin-icon.svg"
-import Image from "next/image";
+import { person } from "@/lib/profile";
+import { GitHubIcon, LinkedInIcon } from "../icons";
+import { Button } from "../ui/button";
+import { ThemeToggle } from "./theme-toggle";
 
+const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/#approach", label: "Approach" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
+];
 
 export function Header() {
-  const { setTheme, theme } = useTheme()
-
   return (
-    <div className="flex justify-end py-4">
-      <Link href={"https://github.com/jjmrbldz"} target="_blank">
-        <Button
-          variant={"ghost"} 
-          size={"icon"}
-        >
-          <Image src={githubIcon} alt="GitHub" width={18} height={18}/>
-        </Button>
-      </Link>
-      <Link href={"https://www.linkedin.com/in/jjmrbldz/"} target="_blank">
-        <Button
-          variant={"ghost"} 
-          size={"icon"}
-        >
-          <Image src={linkedinIcon} alt="Linkedin" width={22} height={22}/>
-        </Button>
-      </Link>
-      <Button
-        variant={"ghost"} 
-        size={"icon"}
-        onClick={() => theme === "light" ? setTheme("dark") : setTheme("light")}
-      >
-        <SunMoon />
-      </Button>      
-    </div>
-  )
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <div className="shell flex h-14 items-center justify-between gap-4">
+        <Link href="/" className="flex items-baseline gap-2 font-semibold tracking-tight">
+          <span>{person.shortName}</span>
+          <span className="hidden font-mono text-[11px] font-normal text-muted-foreground lg:inline">
+            {person.title}
+          </span>
+        </Link>
+
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-1 text-sm">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-0.5">
+          <Button asChild variant="ghost" size="icon">
+            <a href={person.github} target="_blank" rel="noopener noreferrer me" aria-label="GitHub profile">
+              <GitHubIcon className="size-[18px]" />
+            </a>
+          </Button>
+          <Button asChild variant="ghost" size="icon">
+            <a href={person.linkedin} target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn profile">
+              <LinkedInIcon className="size-[17px]" />
+            </a>
+          </Button>
+          <ThemeToggle />
+          <Button asChild size="sm" className="ml-1.5">
+            <Link href="/cv">CV</Link>
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
 }
