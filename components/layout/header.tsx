@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { person } from "@/lib/profile";
+import { getPosts } from "@/lib/writing";
 import { GitHubIcon, LinkedInIcon } from "../icons";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "./theme-toggle";
 
-const nav = [
+const baseNav = [
   { href: "/#work", label: "Work" },
   { href: "/#approach", label: "Approach" },
   { href: "/#skills", label: "Skills" },
@@ -13,6 +14,10 @@ const nav = [
 ];
 
 export function Header() {
+  // "Writing" appears once there is an article to read.
+  const nav = getPosts().length
+    ? [...baseNav.slice(0, 4), { href: "/writing", label: "Writing" }, baseNav[4]]
+    : baseNav;
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
       <div className="shell flex h-14 items-center justify-between gap-4">

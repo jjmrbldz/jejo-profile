@@ -51,6 +51,28 @@ name is ignored, so "Next.js 16" finds the Next.js logo. Most logos come from Si
 Grok and AWS are not in that set, so `lib/extra-logos.ts` carries them from Lobe Icons. A name with no
 logo, such as Playwright, shows as text.
 
+## Writing
+
+Articles are Markdown files in `content/writing/<slug>.md`, read by [`lib/writing.ts`](lib/writing.ts).
+Start each with front matter:
+
+```md
+---
+title: How I check brand images with Claude vision
+description: One sentence for search results, under 160 characters.
+date: 2026-12-02
+tags: [Claude API, Vision, Structured outputs]
+status: draft
+---
+```
+
+- `status: draft` shows the article only in `npm run dev` (or with `SHOW_DRAFTS=1`), marked as a draft
+  and set to noindex. Production never builds it.
+- `status: published` adds it to `/writing`, the sitemap, `llms.txt` and the header nav. The Writing pages
+  and nav link exist only while at least one article is published.
+- Each article page carries `BlogPosting` structured data and its own canonical URL. When you cross-post
+  to dev.to or Hashnode, set their canonical URL to the article on this site.
+
 ## Update the CV and resume PDFs
 
 The PDFs in `public/` are exported from the `/cv` and `/resume` pages, so they never drift from the site.

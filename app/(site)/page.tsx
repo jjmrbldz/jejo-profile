@@ -48,7 +48,9 @@ const structuredData = {
       url: SITE_URL,
       image: `${SITE_URL}${portrait.src}`,
       email: `mailto:${person.email}`,
-      sameAs: [person.github, person.linkedin],
+      // Profiles that are this person and no one else. The StackHaven team page lists
+      // several people, so it is linked through memberOf instead.
+      sameAs: [person.github, person.linkedin, person.behance],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Taguig City",
@@ -58,7 +60,7 @@ const structuredData = {
       knowsAbout: skills.flatMap((group) => group.items),
       knowsLanguage: ["en", "fil"],
       alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
-      worksFor: { "@type": "Organization", name: "DAO Labs" },
+      worksFor: { "@type": "Organization", name: "DAO Labs", url: "https://dao-labs.com" },
       memberOf: { "@type": "Organization", name: "StackHaven", url: person.team },
     },
     {

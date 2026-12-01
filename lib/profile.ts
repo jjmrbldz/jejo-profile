@@ -20,6 +20,7 @@ export const person = {
   github: "https://github.com/jjmrbldz",
   githubHandle: "jjmrbldz",
   linkedin: "https://www.linkedin.com/in/jjmrbldz/",
+  behance: "https://www.behance.net/jjmrbldz",
   team: "https://www.stackhaven.tech/",
   cvPdf: "/Jejomar_Baldoza_CV_2026.pdf",
   resumePdf: "/Jejomar_Baldoza_Resume_2026.pdf",

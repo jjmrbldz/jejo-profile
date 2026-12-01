@@ -30,6 +30,11 @@ export function Footer() {
             </a>
           </li>
           <li>
+            <a href={person.behance} target="_blank" rel="noopener noreferrer me" className="link-underline">
+              Behance
+            </a>
+          </li>
+          <li>
             <a href={person.team} target="_blank" rel="noopener noreferrer" className="link-underline">
               StackHaven
             </a>
