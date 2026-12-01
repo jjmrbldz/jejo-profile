@@ -17,7 +17,6 @@ export function GET() {
     `- Email: ${person.email}`,
     `- GitHub: ${person.github}`,
     `- LinkedIn: ${person.linkedin}`,
-    `- Behance: ${person.behance}`,
     `- CV: ${SITE_URL}/cv`,
     `- ${person.availability}`,
     "",
