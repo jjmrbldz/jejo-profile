@@ -50,7 +50,7 @@ const structuredData = {
       email: `mailto:${person.email}`,
       // Profiles that are this person and no one else. The StackHaven team page lists
       // several people, so it is linked through memberOf instead.
-      sameAs: [person.github, person.linkedin, person.behance],
+      sameAs: [person.github, person.linkedin],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Taguig City",
