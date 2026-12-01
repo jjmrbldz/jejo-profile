@@ -1,4 +1,5 @@
 import { SITE_URL, caseStudies, experience, person, skills } from "@/lib/profile";
+import { getPosts } from "@/lib/writing";
 
 export const dynamic = "force-static";
 
@@ -7,6 +8,7 @@ export const dynamic = "force-static";
  * llms.txt convention. Generated from the same data as the pages.
  */
 export function GET() {
+  const posts = getPosts().filter((post) => post.status === "published");
   const lines = [
     `# ${person.name}`,
     "",
@@ -15,9 +17,18 @@ export function GET() {
     `- Email: ${person.email}`,
     `- GitHub: ${person.github}`,
     `- LinkedIn: ${person.linkedin}`,
+    `- Behance: ${person.behance}`,
     `- CV: ${SITE_URL}/cv`,
     `- ${person.availability}`,
     "",
+    ...(posts.length
+      ? [
+          "## Writing",
+          "",
+          ...posts.map((post) => `- [${post.title}](${SITE_URL}/writing/${post.slug}) (${post.date}): ${post.description}`),
+          "",
+        ]
+      : []),
     "## Case studies",
     "",
     ...caseStudies.map(

@@ -188,6 +188,96 @@
   }
 }
 
+/* Article body, rendered from Markdown. */
+.prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose-article > * + * {
+  margin-top: 1.25em;
+}
+.prose-article h2 {
+  margin-top: 2.4em;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.prose-article h3 {
+  margin-top: 2em;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.prose-article h2 + *,
+.prose-article h3 + * {
+  margin-top: 0.75em;
+}
+.prose-article a {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+.prose-article a:hover {
+  color: var(--brand);
+  text-decoration-color: var(--brand);
+}
+.prose-article ul,
+.prose-article ol {
+  padding-left: 1.4em;
+}
+.prose-article ul {
+  list-style: disc;
+}
+.prose-article ol {
+  list-style: decimal;
+}
+.prose-article li + li {
+  margin-top: 0.4em;
+}
+.prose-article li::marker {
+  color: var(--brand);
+}
+.prose-article strong {
+  font-weight: 600;
+}
+.prose-article blockquote {
+  border-left: 3px solid var(--brand);
+  padding-left: 1em;
+  color: var(--muted-foreground);
+}
+.prose-article :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--muted);
+  border-radius: 6px;
+  padding: 0.15em 0.4em;
+}
+.prose-article pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+}
+.prose-article table {
+  width: 100%;
+  font-size: 0.95rem;
+  border-collapse: collapse;
+}
+.prose-article th,
+.prose-article td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5em 0.75em 0.5em 0;
+  text-align: left;
+}
+.prose-article hr {
+  border-color: var(--border);
+  margin: 2.5em 0;
+}
+
 /*
  * CV and resume sheets. Fixed ink-on-paper colours on purpose: the sheet must
  * look the same in light mode, dark mode and in the exported PDF.
