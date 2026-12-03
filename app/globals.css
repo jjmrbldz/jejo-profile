@@ -277,6 +277,29 @@
   border-color: var(--border);
   margin: 2.5em 0;
 }
+.prose-article figure.diagram {
+  margin: 2.5em 0;
+  padding: 1.5em 1.25em 1.25em;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.prose-article figure.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.prose-article figure.diagram figcaption {
+  margin: 1.25em auto 0;
+  max-width: 560px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  text-align: center;
+}
 
 /*
  * CV and resume sheets. Fixed ink-on-paper colours on purpose: the sheet must
