@@ -62,6 +62,7 @@ title: How I check brand images with Claude vision
 description: One sentence for search results, under 160 characters.
 date: 2026-12-02
 tags: [Claude API, Vision, Structured outputs]
+highlight: About $15 per 1,000 uploads
 status: draft
 ---
 ```
@@ -72,6 +73,13 @@ status: draft
   and nav link exist only while at least one article is published.
 - Each article page carries `BlogPosting` structured data and its own canonical URL. When you cross-post
   to dev.to or Hashnode, set their canonical URL to the article on this site.
+- **Share card:** every article gets its own card at `/og/writing/<slug>`: the title, the optional
+  `highlight` in the accent colour, the author and the first three tags. The page's Open Graph and
+  Twitter tags and its structured data all point to it.
+- **Diagrams:** put `{{diagram:name | Caption}}` on a line of its own. It inlines
+  `content/writing/diagrams/name.svg` in a framed figure. Style the SVG with the site's colour
+  variables and a fallback, such as `fill: var(--foreground, #16181d)`, so it follows light and dark
+  mode on the site and still renders when opened on its own.
 
 ## Update the CV and resume PDFs
 

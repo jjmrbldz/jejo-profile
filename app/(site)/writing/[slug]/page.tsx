@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return {};
   const url = `/writing/${post.slug}`;
+  const card = { url: `/og/writing/${post.slug}`, width: 1200, height: 630, alt: post.title };
   return {
     title: post.title,
     description: post.description,
@@ -37,8 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post.updated ?? post.date,
       authors: [person.name],
       tags: post.tags,
+      images: [card],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [card] },
   };
 }
 
@@ -62,7 +64,7 @@ export default async function ArticlePage({ params }: Props) {
         datePublished: post.date,
         dateModified: post.updated ?? post.date,
         keywords: post.tags.join(", "),
-        image: `${SITE_URL}/opengraph-image`,
+        image: `${SITE_URL}/og/writing/${post.slug}`,
         author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: person.name, url: SITE_URL },
         publisher: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: person.name },
       },
