@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 664" role="img" aria-labelledby="ucd-title ucd-desc" font-family="Geist, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <title id="ucd-title">How one uploaded image is checked</title>
+  <desc id="ucd-desc">A member uploads an image. Code measures the file and turns away an image that fails a rule, at no cost. If an answer for the same file, prompt, brand kit and model is stored, it is reused at no cost. Otherwise the budget is reserved before every model call, and no call is made over the limit. Claude takes a first look at the whole image, then a close look at enlarged crops of unsure marks, only when needed. Code then decides the verdict with a pure function: accepted, rejected, held for the brand team, or not checked and tried again.</desc>
+  <style>
+    .ucd-code { fill: var(--card, #ffffff); stroke: var(--border, #d9dbe1); stroke-width: 1.25; }
+    .ucd-model { fill: var(--brand-soft, rgba(180, 68, 27, 0.09)); stroke: var(--brand, #b4441b); stroke-width: 1.5; }
+    .ucd-side { fill: none; stroke: var(--border, #c9ccd4); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .ucd-t { fill: var(--foreground, #16181d); font-size: 14px; font-weight: 600; }
+    .ucd-s { fill: var(--muted-foreground, #5b6170); font-size: 12px; }
+    .ucd-n { fill: var(--muted-foreground, #5b6170); font-size: 12px; }
+    .ucd-n tspan.ucd-zero { fill: var(--brand, #b4441b); font-weight: 600; }
+    .ucd-o { fill: var(--foreground, #16181d); font-size: 13px; text-anchor: middle; }
+    .ucd-line { stroke: var(--muted-foreground, #8a8f9a); stroke-width: 1.5; fill: none; }
+    .ucd-dash { stroke-dasharray: 4 3; }
+    .ucd-head { fill: var(--muted-foreground, #8a8f9a); }
+  </style>
+  <defs>
+    <marker id="ucd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ucd-head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Upload -->
+  <rect class="ucd-code" x="0.75" y="0.75" width="248.5" height="40" rx="10"/>
+  <text class="ucd-t" x="14" y="26">A member uploads an image</text>
+  <line class="ucd-line" x1="125" y1="41" x2="125" y2="69" marker-end="url(#ucd-arrow)"/>
+
+  <!-- 2. Code measures -->
+  <rect class="ucd-code" x="0.75" y="72" width="248.5" height="56" rx="10"/>
+  <text class="ucd-t" x="14" y="95">Code measures the file</text>
+  <text class="ucd-s" x="14" y="114">size, sharpness, exposure, hashes</text>
+  <line class="ucd-line ucd-dash" x1="250" y1="100" x2="268" y2="100" marker-end="url(#ucd-arrow)"/>
+  <rect class="ucd-side" x="270.5" y="72" width="149" height="56" rx="10"/>
+  <text class="ucd-n" x="282" y="95">Fails a rule:</text>
+  <text class="ucd-n" x="282" y="114">turned away, <tspan class="ucd-zero">$0</tspan></text>
+  <line class="ucd-line" x1="125" y1="128" x2="125" y2="149" marker-end="url(#ucd-arrow)"/>
+
+  <!-- 3. Stored answer -->
+  <rect class="ucd-code" x="0.75" y="152" width="248.5" height="56" rx="10"/>
+  <text class="ucd-t" x="14" y="175">Answer already stored?</text>
+  <text class="ucd-s" x="14" y="194">same file, prompt, brand kit, model</text>
+  <line class="ucd-line ucd-dash" x1="250" y1="180" x2="268" y2="180" marker-end="url(#ucd-arrow)"/>
+  <rect class="ucd-side" x="270.5" y="152" width="149" height="56" rx="10"/>
+  <text class="ucd-n" x="282" y="175">Seen before:</text>
+  <text class="ucd-n" x="282" y="194">stored answer, <tspan class="ucd-zero">$0</tspan></text>
+  <line class="ucd-line" x1="125" y1="208" x2="125" y2="229" marker-end="url(#ucd-arrow)"/>
+
+  <!-- 4. Reserve -->
+  <rect class="ucd-code" x="0.75" y="232" width="248.5" height="56" rx="10"/>
+  <text class="ucd-t" x="14" y="255">Reserve the budget</text>
+  <text class="ucd-s" x="14" y="274">a locked row before every call</text>
+  <line class="ucd-line ucd-dash" x1="250" y1="260" x2="268" y2="260" marker-end="url(#ucd-arrow)"/>
+  <rect class="ucd-side" x="270.5" y="232" width="149" height="56" rx="10"/>
+  <text class="ucd-n" x="282" y="255">Over the limit:</text>
+  <text class="ucd-n" x="282" y="274">no call is made</text>
+  <line class="ucd-line" x1="125" y1="288" x2="125" y2="309" marker-end="url(#ucd-arrow)"/>
+
+  <!-- 5. First look -->
+  <rect class="ucd-model" x="0.75" y="312" width="248.5" height="56" rx="10"/>
+  <text class="ucd-t" x="14" y="335">First look · Claude</text>
+  <text class="ucd-s" x="14" y="354">the whole image, every mark listed</text>
+  <line class="ucd-line" x1="125" y1="368" x2="125" y2="389" marker-end="url(#ucd-arrow)"/>
+
+  <!-- 6. Close look -->
+  <rect class="ucd-model" x="0.75" y="392" width="248.5" height="56" rx="10"/>
+  <text class="ucd-t" x="14" y="415">Close look · Claude</text>
+  <text class="ucd-s" x="14" y="434">enlarged crops of unsure marks</text>
+  <line class="ucd-line ucd-dash" x1="250" y1="420" x2="270" y2="420"/>
+  <rect class="ucd-side" x="270.5" y="392" width="149" height="56" rx="10"/>
+  <text class="ucd-n" x="282" y="415">Only when the first</text>
+  <text class="ucd-n" x="282" y="434">look is not enough</text>
+  <line class="ucd-line" x1="125" y1="448" x2="125" y2="469" marker-end="url(#ucd-arrow)"/>
+
+  <!-- 7. Code decides -->
+  <rect class="ucd-code" x="0.75" y="472" width="248.5" height="56" rx="10"/>
+  <text class="ucd-t" x="14" y="495">Code decides the verdict</text>
+  <text class="ucd-s" x="14" y="514">a pure function, no model call</text>
+  <line class="ucd-line" x1="125" y1="528" x2="125" y2="557" marker-end="url(#ucd-arrow)"/>
+
+  <!-- Outcomes -->
+  <rect class="ucd-code" x="0.75" y="560" width="204" height="30" rx="15"/>
+  <text class="ucd-o" x="102.75" y="580">Accepted</text>
+  <rect class="ucd-code" x="215.25" y="560" width="204" height="30" rx="15"/>
+  <text class="ucd-o" x="317.25" y="580">Rejected</text>
+  <rect class="ucd-code" x="0.75" y="598" width="204" height="30" rx="15"/>
+  <text class="ucd-o" x="102.75" y="618">Held for the brand team</text>
+  <rect class="ucd-code" x="215.25" y="598" width="204" height="30" rx="15"/>
+  <text class="ucd-o" x="317.25" y="618">Not checked: try again</text>
+
+  <!-- Legend -->
+  <rect class="ucd-model" x="0.75" y="645" width="14" height="14" rx="3"/>
+  <text class="ucd-n" x="21" y="656">Claude</text>
+  <rect class="ucd-code" x="80.75" y="645" width="14" height="14" rx="3"/>
+  <text class="ucd-n" x="101" y="656">Code</text>
+</svg>

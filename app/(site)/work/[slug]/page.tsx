@@ -214,17 +214,23 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="text-[17px] leading-relaxed">{study.outcome}</p>
           {study.links?.length ? (
             <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {study.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline inline-flex items-center gap-1"
-                >
-                  {link.label} <ArrowUpRight className="size-3.5" />
-                </a>
-              ))}
+              {study.links.map((link) =>
+                link.href.startsWith("/") ? (
+                  <Link key={link.href} href={link.href} className="link-underline inline-flex items-center gap-1">
+                    {link.label} <ArrowRight className="size-3.5" />
+                  </Link>
+                ) : (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline inline-flex items-center gap-1"
+                  >
+                    {link.label} <ArrowUpRight className="size-3.5" />
+                  </a>
+                ),
+              )}
             </p>
           ) : null}
         </Block>

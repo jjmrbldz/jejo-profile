@@ -173,6 +173,12 @@ export const caseStudies: CaseStudy[] = [
       "Docker",
       "GitHub Actions",
     ],
+    links: [
+      {
+        label: "How the upload check works, in detail",
+        href: "/writing/claude-vision-brand-image-checks",
+      },
+    ],
   },
   {
     slug: "alter-ego-studio",
